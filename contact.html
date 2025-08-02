@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Join Coder Clue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: url('https://images.unsplash.com/photo-1628258334105-2a0b3d6efee1?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 500px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    h2 {
+      text-align: center;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    label {
+      margin-top: 15px;
+      display: block;
+      color: #f0f0f0;
+      font-weight: 500;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 10px;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      backdrop-filter: blur(6px);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #ccc;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #00c6ff;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      margin-top: 20px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #007acb;
+    }
+
+    .error {
+      color: #ffaaaa;
+      margin-top: 15px;
+      text-align: center;
+    }
+  </style>
+
+  <script>
+    (function () {
+      emailjs.init("__dytYQIUr7JvLY-S"); // ✅ Your EmailJS Public Key
+    })();
+
+    function sendEmail(e) {
+      e.preventDefault();
+
+      emailjs.sendForm(
+        'sudharsan4449@gmail.com',       // ✅ Your EmailJS Service ID (use YOUR actual ID)
+        'template_llon5k9',      // ✅ Your EmailJS Template ID
+        '#contact-form'
+      )
+      .then(function (response) {
+        window.location.href = 'main.html'; // ✅ Redirect after success
+      }, function (error) {
+        document.getElementById('response').innerHTML =
+          '<p class="error">Something went wrong. Please try again.</p>';
+      });
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h2>🚀 Join Coder Clue</h2>
+    <form id="contact-form" onsubmit="sendEmail(event)">
+      <label for="name">Your Name</label>
+      <input type="text" name="user_name" placeholder="Enter your name" required />
+
+      <label for="email">Your Gmail Address</label>
+      <input type="email" name="user_email" placeholder="you@gmail.com" required />
+
+      <label for="message">Why do you want to join?</label>
+      <textarea name="message" rows="5" placeholder="Tell us why you're interested..." required></textarea>
+
+      <button type="submit">Send Request</button>
+    </form>
+    <div id="response"></div>
+  </div>
+</body>
+</html>
